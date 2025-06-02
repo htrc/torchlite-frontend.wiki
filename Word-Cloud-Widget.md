@@ -2,7 +2,7 @@
 
 | Visualization type | Description |
 |:-----------------|:-----------------|
-|Chrolopleth Map    | This visualization uses the contributor metadata from Extracted Features along with the Wikidata API to map where contributors (authors, translators, editors, etc.)  of texts in a workset were born.|
+|Chrolopleth Map    | This visualization uses the most frequent words and their frequencies are used to determine the size of each word in the word cloud.|
 
 ## Components
 
