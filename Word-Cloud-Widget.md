@@ -1,4 +1,4 @@
-# Mapping Contributor Data
+# Word Frequency Cloud
 
 | Visualization type | Description |
 |:-----------------|:-----------------|
