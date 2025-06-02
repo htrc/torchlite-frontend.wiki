@@ -8,11 +8,11 @@
 
 ### Map component
 
-`/src/components/widgets/ChorloplethMap/index.tsx`
+`/src/components/widgets/WordCloud/index.tsx`
 
-### CustomSlider component to change the date range
+### WordCloudChart component to render the world cloud data
 
-`/src/components/CustomSlider.tsx`
+`/src/components/widgets/WordCloud/WordCloudChart.tsx`
 
 ## How it works
 
@@ -92,4 +92,4 @@ function zoomed(event) {
 
 ## Full source code
 
-[Here](https://github.com/htrc/torchlite-frontend/blob/develop/src/components/widgets/ChorloplethMap/index.tsx)
+[Here](https://github.com/htrc/torchlite-frontend/blob/develop/src/components/widgets/WordCloud/index.tsx)
