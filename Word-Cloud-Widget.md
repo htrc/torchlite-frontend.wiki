@@ -6,7 +6,7 @@
 
 ## Components
 
-### Map component
+### Widget component
 
 `/src/components/widgets/WordCloud/index.tsx`
 
