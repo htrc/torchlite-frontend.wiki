@@ -2,7 +2,7 @@
 
 | Visualization type | Description |
 |:-----------------|:-----------------|
-|Word Cloud    | This visualization uses the most frequent words and their frequencies are used to determine the size of each word in the word cloud.|
+| Word Cloud    | This visualization uses the most frequent words and their frequencies are used to determine the size of each word in the word cloud.|
 
 ## Components
 
