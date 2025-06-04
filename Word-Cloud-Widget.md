@@ -29,7 +29,7 @@ useEffect(() => {
   }));
   setwordCloudData(newWordCloudData);
 }, [data]);
-```javascript
+```
 
 
 
