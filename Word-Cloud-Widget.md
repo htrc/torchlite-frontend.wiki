@@ -81,14 +81,14 @@ const fontSize = useCallback((word) => {
   }, [])
 
 <WordCloud  
-          width={1800}
-          height={3000}
-          data={data}
-          fontSize={fontSize}
-          rotate={rotate}
-          padding={6} 
-          random={Math.random}      
-        />
+    width={1800}
+    height={3000}
+    data={data}
+    fontSize={fontSize}
+    rotate={rotate}
+    padding={6} 
+    random={Math.random}      
+/>
 ```
 
 
