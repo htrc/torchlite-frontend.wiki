@@ -16,7 +16,22 @@
 
 ## How it works
 
-Once get the data from Wiki and import it from the Redux store, using React Hook and `useEffect` we get the `cities` array which have city name, coordinate to display markers on the Map.
+The WordCloud widget receives data from its parent Widget component (/src/components/widgets/index.tsx) through props. The parent component fetches the data from the API endpoint and passes it down.
+
+The raw data object needs to be converted into an array format that the word cloud visualization library can understand. Each word-frequency pair becomes an object with text and value properties.
+
+```javascript
+useEffect(() => {
+  // Convert the data object into an array, sort it, and take the top 100
+  const newWordCloudData = Object.keys(data).map(entry => ({
+    text: entry,
+    value: data[entry]
+  }));
+  setwordCloudData(newWordCloudData);
+}, [data]);
+```javascript
+
+
 
 It uses `countries-50m.json` under `public` folder to render a Choropleth map.
 
