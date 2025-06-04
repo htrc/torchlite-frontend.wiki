@@ -16,7 +16,7 @@
 
 ## How it works
 
-The WordCloud widget receives data from its parent Widget component (/src/components/widgets/index.tsx) through props. The parent component fetches the data from the API endpoint and passes it down.
+The WordCloud widget receives data from its parent Widget component (/src/components/widgets/index.tsx) through props. The parent component fetches the data and passes it down.
 
 The raw data object needs to be converted into an array format that the word cloud visualization library can understand. Each word-frequency pair becomes an object with text and value properties.
 
@@ -30,6 +30,18 @@ useEffect(() => {
   setwordCloudData(newWordCloudData);
 }, [data]);
 ```
+
+The transformed word cloud data is synchronized with the global dashboard state using the useDashboardState hook. This allows other dashboard components to access the word cloud data for filtering or analysis purposes.
+
+```javascript
+useEffect(() => {
+  onChangeWidgetState({
+    widgetType: widgetType,
+    data: wCloud
+  })
+}, [widgetType, wCloud])
+```
+
 ##
 
 
