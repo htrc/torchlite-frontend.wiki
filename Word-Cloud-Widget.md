@@ -30,7 +30,7 @@ useEffect(() => {
   setwordCloudData(newWordCloudData);
 }, [data]);
 ```
-
+##
 
 
 It uses `countries-50m.json` under `public` folder to render a Choropleth map.
