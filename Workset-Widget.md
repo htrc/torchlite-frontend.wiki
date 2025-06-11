@@ -36,7 +36,7 @@ const chartDataHistogram = useMemo(() => {
 ```
 
 
-####
+###
 
 
 The raw data object needs to be converted into an array format that the word cloud visualization library can understand. Each word-frequency pair becomes an object with text and value properties.
