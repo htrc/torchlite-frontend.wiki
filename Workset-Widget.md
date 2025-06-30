@@ -61,75 +61,48 @@ The widget displays overall workset statistics in a paragraph format. This provi
 </p>
 ```
 
-
-##
-
-
-The raw data object needs to be converted into an array format that the word cloud visualization library can understand. Each word-frequency pair becomes an object with text and value properties.
+The widget creates a section for document length analysis with a mini line graph. The LineGraph component visualizes the length distribution across documents in the workset.
 
 ```javascript
-useEffect(() => {
-  // Convert the data object into an array, sort it, and take the top 100
-  const newWordCloudData = Object.keys(data).map(entry => ({
-    text: entry,
-    value: data[entry]
-  }));
-  setwordCloudData(newWordCloudData);
-}, [data]);
+<div style={{ display: 'flex' }}>
+            <div style={{ width: '70%' }}>
+              <h4>Document Length</h4>  
+            </div>
+            <div style={{ width: '30%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                <div className="App">
+                  <LineGraph data={data?.lengthGraph} />
+                </div>
+            </div>
+          </div>
 ```
 
-The transformed word cloud data is synchronized with the global dashboard state using the useDashboardState hook. This allows other dashboard components to access the word cloud data for filtering or analysis purposes.
+Below the length graph, the widget displays the longest and shortest documents in the workset. These are shown in blue text to highlight them as specific document references.
 
 ```javascript
-useEffect(() => {
-  onChangeWidgetState({
-    widgetType: widgetType,
-    data: wCloud
-  })
-}, [widgetType, wCloud])
+<p>
+  Longest: <span style={{ color: 'blue', fontSize: '14px' }}>{data?.longestDoc}; </span><br />
+  Shortest: <span style={{ color: 'blue', fontSize: '14px' }}>{data?.shortestDoc}; </span>
+</p>
 ```
 
-The actual word cloud visualization is handled by the WordCloudChart component. The main widget creates a container with fixed height and passes the transformed data to this component.
+Similar to document length, the widget shows vocabulary density with another mini line graph. This represents how varied the vocabulary is across different documents.
 
 ```javascript
-<Box sx={{ height: '400px', position: 'relative' }} ref={chartWrapper}>
-  <WordCloudChart data={wCloud}></WordCloudChart>
-</Box>
+<div style={{ width: '30%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+  <div className="App">
+    <LineGraph data={data?.densityGraph} />
+  </div>
+</div>
 ```
 
-The WordCloudChart component receives the array data and processes it further. It calculates the maximum frequency value to properly scale word sizes and manages the visualization parameters.
+The widget displays documents with the highest and lowest vocabulary density. This helps identify documents with the most varied or repetitive language use.
 
 ```javascript
-useEffect(() => {
-    const values = props.data.map((r) => {
-      return r.value;
-    });
-    setMax(Math.max(...values));
-    setData(props.data);
-  }, [props.data]);
+<p>
+  Highest: <span style={{ color: 'blue', fontSize: '14px' }}>{data?.highestDensityDoc}; </span><br />
+  Lowest: <span style={{ color: 'blue', fontSize: '14px' }}>{data?.lowestDensityDoc}; </span>
+</p>
 ```
-
-The actual rendering uses react-d3-cloud library with calculated parameters. Font sizes are scaled based on word frequency relative to the maximum value, and each word is rotated based on its frequency value.
-
-```javascript
-const fontSize = useCallback((word) => {
-    return (600 * word.value) / max;
-  }, [max])
-  const rotate = useCallback((word) => {
-    return word.value % 360;
-  }, [])
-
-<WordCloud  
-    width={1800}
-    height={3000}
-    data={data}
-    fontSize={fontSize}
-    rotate={rotate}
-    padding={6} 
-    random={Math.random}      
-/>
-```
-
 
 ## Full source code
 
