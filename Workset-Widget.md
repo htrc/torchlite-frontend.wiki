@@ -35,6 +35,32 @@ const chartDataHistogram = useMemo(() => {
   }, [data]);
 ```
 
+The widget transforms the graph data to create a combined array for export purposes. This transformation merges document length and density information by matching document IDs between the two datasets.
+
+```javascript
+const chartDataHistogram = useMemo(() => {
+    if (data.lengthGraph) {
+      var output_array = [];
+      for (const [key, value] of Object.entries(data.lengthGraph)) {
+        output_array.push({ 'title': value.title, 'length': value.value, 'density': data.densityGraph[key].value })
+      }
+      return output_array;
+    }
+    else {
+      return [];
+    }
+  }, [data]);
+```
+
+The widget displays overall workset statistics in a paragraph format. This provides users with a quick overview of the corpus size and vocabulary characteristics.
+
+```javascript
+<p>This corpus has { data?.worksetSize } documents with 
+    <b>{ data?.totalWords }</b> total words and 
+    <b>{ data?.uniqueWords }</b> unique word forms. 
+</p>
+```
+
 
 ##
 
@@ -107,4 +133,4 @@ const fontSize = useCallback((word) => {
 
 ## Full source code
 
-[Here](https://github.com/htrc/torchlite-frontend/blob/develop/src/components/widgets/WordCloud/index.tsx)
+[Here](https://github.com/htrc/torchlite-frontend/blob/develop/src/components/widgets/Summary/index.tsx)
