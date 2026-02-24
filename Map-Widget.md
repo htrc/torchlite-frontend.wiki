@@ -2,7 +2,7 @@
 
 | Visualization type | Description |
 |:-----------------|:-----------------|
-|Chrolopleth Map    | This visualization uses the contributor metadata from Extracted Features along with the Wikidata API to map where contributors (authors, translators, editors, etc.)  of texts in a workset were born.|
+|Choropleth Map    | This visualization uses the contributor metadata from Extracted Features along with the Wikidata API to map where contributors (authors, translators, editors, etc.) of texts in a workset were born.|
 
 ## Components
 
@@ -16,9 +16,9 @@
 
 ## How it works
 
-Once get the data from Wiki and import it from the Redux store, using React Hook and `useEffect` we get the `cities` array which have city name, coordinate to display markers on the Map.
+We retrieve birthplace data from Wikidata, import it from the Redux store using React Hook and `useEffect`, then we get the `cities` array which includes city name and coordinates to display as markers on the Map.
 
-It uses `countries-50m.json` under `public` folder to render a Choropleth map.
+It uses `countries-50m.json` under the `public` folder to render a Choropleth map.
 
 Map container, using `ref` we handle this DOM and append SVG to this.
 
